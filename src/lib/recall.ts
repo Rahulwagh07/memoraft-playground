@@ -1,0 +1,69 @@
+import { DatabaseSync } from "node:sqlite";
+import { LlmClient } from "../../../memoraft/src/llm";
+import { createBubble } from "../../../memoraft/src/memory/episodes";
+import { insertMemory } from "../../../memoraft/src/memory/store";
+import { searchMemories } from "../../../memoraft/src/memory/search";
+import type { SqliteDatabase } from "../../../memoraft/src/storage/sqlite";
+import type { Memory } from "./memory";
+
+// Each distinct term gets its own vector dimension for this request.
+class LocalTerms extends LlmClient {
+  private vocabulary = new Map<string, number>();
+  override async embed(text: string) {
+    const vector: number[] = [];
+    for (const term of text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []) {
+      if (
+        /^(i|a|of|on|to|the|like|is|do|what|when|my|for|have|should|and|in|our|me|about|remember|you|at|am|it|prefer)$/.test(
+          term,
+        )
+      )
+        continue;
+      const id = this.vocabulary.get(term) ?? this.vocabulary.size;
+      this.vocabulary.set(term, id);
+      vector[id] = 1;
+    }
+    return Array.from(
+      { length: this.vocabulary.size },
+      (_, i) => vector[i] ?? 0,
+    );
+  }
+}
+export async function recall(
+  items: Memory[],
+  query: string,
+  days: number,
+  limit: number,
+  links: boolean,
+) {
+  const sqlite = new DatabaseSync(":memory:");
+  // Only the statement interface is used by Memoraft's store, episode and search functions.
+  const db = sqlite as unknown as SqliteDatabase;
+  const model = new LocalTerms({});
+  try {
+    db.exec(
+      `CREATE TABLE memories(id INTEGER PRIMARY KEY, conversation_id TEXT, memory_text TEXT, embedding TEXT, is_episodic INTEGER, occurred_at TEXT, importance REAL, is_active INTEGER DEFAULT 1, memory_metadata TEXT)`,
+    );
+    // Establish the full vocabulary before computing cosine distances.
+    await model.embed([...items.map((m) => m.text), query].join(" "));
+    for (const m of items) {
+      if (m.event) await createBubble(db, model, "demo", m);
+      else
+        insertMemory(
+          db,
+          "demo",
+          m.text,
+          await model.embed(m.text),
+          false,
+          null,
+          m.importance,
+          null,
+        );
+    }
+    db.prepare("UPDATE memories SET occurred_at=? WHERE is_episodic=1").run(
+      new Date(Date.now() - days * 86400000).toISOString(),
+    );
+    return await searchMemories(db, model, query, "demo", limit, links);
+  } finally {
+    db.close();
+  }
+}

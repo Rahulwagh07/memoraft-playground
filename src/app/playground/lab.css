@@ -1,0 +1,86 @@
+.lab {
+  min-height: 100svh;
+  background: linear-gradient(var(--sky), var(--background));
+}
+.lab .wrap {
+  padding-top: 42px;
+}
+.lab h1 {
+  font-size: clamp(38px, 5vw, 60px);
+  margin: 0;
+}
+.lab .wrap > p {
+  margin: 16px 0;
+  max-width: 720px;
+}
+.lab h2 {
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.lab small {
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--accent);
+  font-weight: 650;
+}
+.lab .event {
+  color: var(--event);
+}
+.lab :where(textarea, select, input[type="search"]) {
+  background: var(--background);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  width: 100%;
+}
+.lab textarea {
+  resize: vertical;
+}
+.lab input[type="search"] {
+  padding-left: 38px;
+}
+.lab select {
+  width: auto;
+  padding: 8px;
+}
+.lab label,
+.lab summary {
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.lab summary {
+  cursor: pointer;
+  display: list-item;
+}
+.lab details {
+  margin-top: 20px;
+}
+.lab label:has(input[type="range"]) {
+  margin: 20px 0;
+}
+.lab input,
+meter {
+  accent-color: var(--accent);
+}
+.lab input[type="range"],
+meter {
+  width: 100%;
+}
+.entry {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.lab form {
+  margin-bottom: 24px;
+}
+.lab .entry:last-child {
+  padding-bottom: 0;
+}
