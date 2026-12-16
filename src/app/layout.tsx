@@ -1,5 +1,4 @@
 import "@fontsource-variable/dm-sans/wght.css";
-import "@fontsource-variable/fraunces/wght-italic.css";
 import "./globals.css";
 export const metadata = {
   title: "Memoraft Playground — Memory for AI agents",
@@ -8,7 +7,15 @@ export const metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{document.documentElement.classList.toggle("dark",localStorage.getItem("raft-theme")==="dark")}catch{}',
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

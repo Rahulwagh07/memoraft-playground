@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
+import { Pip } from "./pip";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Button } from "./ui/button";
-export const repo = "https://github.com/rahulwagh07/memoraft";
+import { repo } from "@/lib/repo";
 export function Github() {
   return (
     <svg
@@ -24,16 +25,21 @@ export function Header() {
     setDark(document.documentElement.classList.contains("dark"));
   }, []);
   return (
-    <header className="flex items-center justify-between">
+    <header
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setOpen(false);
+      }}
+      className="flex items-center justify-between"
+    >
       <Link className="brand flex items-center gap-2" href="/">
-        <span className="bot" />
-        Memoraft
+        <Pip />
+        memoraft
       </Link>
       <nav className={open ? "opened" : ""} onClick={() => setOpen(false)}>
-        <Link href="/#how">How it works</Link>
-        <Link href="/playground">Playground</Link>
+        <Link href="/#how">how it works</Link>
+        <Link href="/playground">playground</Link>
         <a href={repo + "#api-reference"}>
-          Docs <ArrowUpRight size={15} />
+          docs <ArrowUpRight size={15} />
         </a>
       </nav>
       <div className="flex items-center gap-2">
@@ -44,6 +50,11 @@ export function Header() {
           onClick={() => {
             document.documentElement.classList.toggle("dark");
             setDark(!dark);
+            try {
+              localStorage.setItem("raft-theme", dark ? "light" : "dark");
+            } catch {
+              /* session only */
+            }
           }}
         >
           {dark ? <Sun /> : <Moon />}
