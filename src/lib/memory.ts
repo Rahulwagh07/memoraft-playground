@@ -25,3 +25,24 @@ export function classify(text: string) {
     text,
   );
 }
+
+// Only the demo uses punctuation and time words. The SDK extracts via an LLM.
+export function preview(
+  text: string,
+  kind: string,
+  importance: number,
+): Memory[] {
+  const parts = kind === "Auto" ? text.split(/(?<=[.!?])\s+|\n+/) : [text];
+  return parts
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((text) => ({
+      text,
+      event: kind === "Auto" ? classify(text) : kind === "Episodic",
+      importance,
+    }));
+}
+export type Inspection = {
+  similarity: number;
+  connections: Record<string, number>;
+};

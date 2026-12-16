@@ -84,3 +84,90 @@ meter {
 .lab .entry:last-child {
   padding-bottom: 0;
 }
+.lab {
+  padding-bottom: 72px;
+}
+.lab h2 span,
+.labTitle,
+.lab h3,
+.suggestions,
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.labTitle,
+.lab h3 {
+  justify-content: space-between;
+}
+.labTitle p,
+.lab .math,
+.lab .reply,
+.lab details p {
+  font-size: 14px;
+}
+.lab .math,
+.lab details p {
+  margin-top: 10px;
+}
+.lab h3 {
+  font-size: 22px;
+}
+.lab .reply {
+  margin-bottom: 14px;
+}
+.lab .entry:target {
+  background: var(--wash);
+  border-radius: 12px;
+  padding-inline: 10px;
+}
+.suggestions {
+  margin: 8px 0;
+}
+.suggestions button,
+.connection {
+  font-size: 13px;
+  font-weight: 550;
+  padding: 6px 10px;
+  border-radius: 16px;
+  background: var(--wash);
+  color: var(--accent);
+}
+.connection {
+  width: fit-content;
+  gap: 5px;
+  margin-top: 6px;
+}
+.suggestions button:hover,
+.connection:hover,
+.entry a:hover {
+  text-decoration: underline;
+}
+.preview > div {
+  font-size: 14px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+  animation: enter var(--arrive);
+}
+.lab meter {
+  display: block;
+  margin-top: 8px;
+  height: 12px;
+}
+.lab .entry > div {
+  min-width: 0;
+}
+.lab #recall {
+  scroll-margin: 22px;
+}
+@media (max-width: 540px) {
+  .lab h2 {
+    font-size: 23px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .lab .wrap {
+    padding-top: 20px;
+  }
+}

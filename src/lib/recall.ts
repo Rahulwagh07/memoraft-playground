@@ -1,3 +1,7 @@
+import {
+  cosineSimilarity,
+  parseEmbedding,
+} from "../../../memoraft/src/memory/utils";
 import { DatabaseSync } from "node:sqlite";
 import { LlmClient } from "../../../memoraft/src/llm";
 import { createBubble } from "../../../memoraft/src/memory/episodes";
@@ -62,7 +66,30 @@ export async function recall(
     db.prepare("UPDATE memories SET occurred_at=? WHERE is_episodic=1").run(
       new Date(Date.now() - days * 86400000).toISOString(),
     );
-    return await searchMemories(db, model, query, "demo", limit, links);
+    const response = await searchMemories(
+      db,
+      model,
+      query,
+      "demo",
+      limit,
+      links,
+    );
+    const vector = await model.embed(query);
+    const rows = sqlite
+      .prepare(
+        "SELECT id, embedding, memory_metadata FROM memories ORDER BY id",
+      )
+      .all();
+    const inspection = rows.map((row) => ({
+      similarity: cosineSimilarity(
+        vector,
+        parseEmbedding(String(row.embedding)),
+      ),
+      connections: row.memory_metadata
+        ? JSON.parse(String(row.memory_metadata)).connections.scores
+        : {},
+    }));
+    return { ...response, inspection };
   } finally {
     db.close();
   }
