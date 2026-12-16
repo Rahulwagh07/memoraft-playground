@@ -322,8 +322,8 @@ h3,
 .intro p {
   font-size: 19px;
   line-height: 1.7;
-  max-width: 625px;
-  text-wrap: pretty;
+  max-width: 640px;
+  text-wrap: balance;
   margin: auto;
 }
 .intro strong,
@@ -677,8 +677,11 @@ footer a:first-child {
     flex-direction: column;
     gap: 11px;
   }
+  .weather i {
+    display: none;
+  }
   .intro {
-    padding-top: 54px;
+    padding-top: 46px;
   }
   .intro p {
     max-width: 330px;

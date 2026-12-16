@@ -25,9 +25,9 @@ export default function Home() {
             <Word word="memoraft" />
           </h1>
           <p>
-            give your AI agent a memory. memoraft turns conversations into{" "}
-            <strong>lasting facts</strong> and <b>connected events</b> it can
-            recall the next time you chat.
+            give your AI agent a memory. memoraft turns everyday chats into{" "}
+            <strong>lasting facts</strong> and <b>connected events</b> your
+            agent can recall later, even after you close the app.
           </p>
           <div className="actions">
             <Button asChild>

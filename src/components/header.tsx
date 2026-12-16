@@ -27,7 +27,12 @@ export function Header() {
   return (
     <header
       onKeyDown={(e) => {
-        if (e.key === "Escape") setOpen(false);
+        if (e.key === "Escape" && open) {
+          setOpen(false);
+          e.currentTarget
+            .querySelector<HTMLButtonElement>("[aria-expanded]")
+            ?.focus();
+        }
       }}
       className="flex items-center justify-between"
     >
@@ -45,6 +50,7 @@ export function Header() {
       <div className="flex items-center gap-2">
         <Button
           aria-label="Toggle dark mode"
+          aria-pressed={dark}
           variant="ghost"
           size="icon"
           onClick={() => {
@@ -71,7 +77,13 @@ export function Header() {
           className="md:hidden"
           aria-expanded={open}
           aria-label="Navigation"
-          onClick={() => setOpen(!open)}
+          onClick={(e) => {
+            const first = e.currentTarget
+              .closest("header")
+              ?.querySelector<HTMLAnchorElement>("nav a");
+            if (!open) requestAnimationFrame(() => first?.focus());
+            setOpen(!open);
+          }}
         >
           {open ? <X /> : <Menu />}
         </Button>
