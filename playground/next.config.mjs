@@ -5,9 +5,12 @@ const dir = path.dirname(fileURLToPath(import.meta.url));
 
 export default {
   devIndicators: false,
-  webpack(config) {
-    config.resolve.extensionAlias = { ".js": [".ts", ".tsx", ".js"] };
-    config.resolve.modules = [path.join(dir, "node_modules"), "node_modules"];
-    return config;
+  turbopack: {
+    root: path.join(dir, ".."),
+    resolveAlias: {
+      "../*.js": "../*.ts",
+      "./utils.js": "../src/memory/utils.ts",
+      "./store.js": "../src/memory/store.ts",
+    },
   },
 };

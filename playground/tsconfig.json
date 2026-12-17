@@ -12,7 +12,11 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "dotenv": ["./node_modules/dotenv"],
+      "dotenv/*": ["./node_modules/dotenv/*"],
+      "openai": ["./node_modules/openai"],
+      "openai/*": ["./node_modules/openai/*"]
     },
     "module": "ESNext",
     "moduleResolution": "Bundler",

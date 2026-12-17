@@ -6,9 +6,9 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "dev": "next dev --webpack --hostname 127.0.0.1",
-    "build": "next build --webpack",
-    "serve": "next start --hostname 127.0.0.1",
+    "dev": "next dev",
+    "build": "next build",
+    "serve": "next start",
     "lint": "oxlint src test next.config.mjs postcss.config.mjs",
     "format": "prettier --write src test README.md package.json components.json tsconfig.json next.config.mjs postcss.config.mjs .oxlintrc.json .prettierrc.json",
     "format:check": "prettier --check src test README.md package.json components.json tsconfig.json next.config.mjs postcss.config.mjs .oxlintrc.json .prettierrc.json",
