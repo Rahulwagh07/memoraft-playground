@@ -47,14 +47,18 @@ function run(request: RequestData) {
 }
 
 export async function POST(req: Request) {
+  if (process.env.LIVE_ENABLED !== "1")
+    return fail("Live mode is disabled on this server.", 403);
   const host = req.headers.get("host");
   const origin = req.headers.get("origin");
-  if (
-    !host ||
-    !/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host) ||
-    (origin !== "http://" + host && origin !== "https://" + host)
-  )
-    return fail("Open the playground on localhost to use live mode.", 403);
+  if (origin) {
+    let originHost = "";
+    try {
+      originHost = new URL(origin).host;
+    } catch {}
+    if (!host || originHost !== host)
+      return fail("Live mode is only available from the playground.", 403);
+  }
   const contentLength = Number(req.headers.get("content-length"));
   if (
     !req.headers.get("content-type")?.startsWith("application/json") ||
