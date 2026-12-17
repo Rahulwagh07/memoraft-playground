@@ -27,6 +27,7 @@ export type LiveResult = Snapshot & {
   results: SearchResult[];
   extracted?: AddResult;
   warning?: string;
+  unsaved?: boolean;
   model: string;
   configured: boolean;
 };
@@ -122,6 +123,7 @@ export async function live({
           ...current,
           results,
           messages: saved ? current.messages : [...snapshot.messages, ...pair],
+          unsaved: !saved,
           warning: saved
             ? "Chat saved. Memory processing was incomplete. Check OpenRouter credits and model settings."
             : "This reply was not saved. Memory extraction failed. Check OpenRouter credits and model settings.",

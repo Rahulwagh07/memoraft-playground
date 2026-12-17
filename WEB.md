@@ -11,7 +11,19 @@ Visit http://localhost:3000. Use `bun run build` and `bun run serve` for product
 
 Run `bun run lint` and `bun run typecheck` for static checks. With the web server running, run `bun test test/recall.test.ts`. Set TEST_ORIGIN to target another local port.
 
-## What the demo runs
+## Live mode
+
+Open /playground and choose Live. Run the server from this checkout with Bun on PATH. The local server starts a Bun worker for each request so Memoraft uses its built-in Bun SQLite driver. Keep the server on loopback. This is a single-user tool. Anyone with access to this local server can use the same conversations and API credits.
+
+Set OPENROUTER_API_KEY in .env and restart Next after changing it. CHAT_MODEL selects the chat model, LLM_MODEL selects the SDK extraction model and serves as the chat fallback. Both default to openai/gpt-4o-mini. MAX_COMPLETION_TOKENS limits the chat reply. The SDK handles its own extraction and embedding requests using EMBEDDING_MODEL (default openai/text-embedding-3-small).
+
+Sending a message uses Memoraft search when memories exist. OpenRouter receives the message, recent history and recalled context. Memoraft then processes the exchange with add. Extraction candidates can be merged, replaced or skipped. The saved list shows active records. Search by meaning runs on submit and does not add a turn. Provider requests may incur charges.
+
+The SDK writes to DATABASE_PATH (default ./.memoraft/memory.db). Use a file path, since each request reopens the database. Personal and Work use separate conversation IDs prefixed with web:personal: and web:work: followed by MEMORAFT_CONVERSATION_ID or playground. The UI shows the latest 40 messages and sends up to 10 prior messages with each chat. Browser storage is used only for simulation and theme selection.
+
+Run bun test with the server running to include the live SDK test. It uses a temporary SQLite file and mocks the provider transport without spending credits.
+
+## Simulated mode
 
 The browser stores up to 25 memories per conversation in local storage. Each search sends the current list and query to the same server. A request creates a fresh in-memory SQLite table, rebuilds memories in list order, calls Memoraft's search and closes the database. Changing the list rebuilds connections. Elapsed time applies equally to all events.
 

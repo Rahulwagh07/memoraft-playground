@@ -1,35 +1,61 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Header } from "@/components/header";
 import { Button } from "@/components/ui/button";
 import { type Inspection, starter, validMemory } from "@/lib/memory";
 import type { SearchResult } from "../../../../memoraft/src/types";
 import { Search, RotateCcw, Link2 } from "lucide-react";
 import { Editor } from "./editor";
+import { Live } from "./live";
+import type { Scope } from "@/lib/live";
 import "./lab.css";
 
 export default function Lab() {
-  const [scope, setScope] = useState("raft-v1");
+  const [sim, setSim] = useState(false);
+  const [scope, setScope] = useState<Scope>("personal");
+  const [demo, setDemo] = useState("raft-v1");
   return (
     <main className="lab">
       <Header />
       <div className="wrap">
-        <div className="labTitle">
-          <h1>Memory playground</h1>
-          <label>
-            Conversation
-            <select value={scope} onChange={(e) => setScope(e.target.value)}>
+        <h1>Memory playground</h1>
+        <p>
+          {sim
+            ? "Explore memory with sentence rules and keyword matching. No model calls."
+            : "Chat with Pip, see what Memoraft remembers, then search for it in your own words."}
+        </p>
+        <div className="modes">
+          <button aria-pressed={!sim} onClick={() => setSim(false)}>
+            Live
+          </button>
+          <button aria-pressed={sim} onClick={() => setSim(true)}>
+            Simulated
+          </button>
+          {sim ? (
+            <select
+              aria-label="Conversation"
+              value={demo}
+              onChange={(e) => setDemo(e.target.value)}
+            >
               <option value="raft-v1">Coffee club</option>
               <option value="raft-personal">Personal</option>
             </select>
-          </label>
+          ) : (
+            <select
+              aria-label="Conversation"
+              value={scope}
+              onChange={(e) => setScope(e.target.value as Scope)}
+            >
+              <option value="personal">Personal</option>
+              <option value="work">Work</option>
+            </select>
+          )}
         </div>
-        <p>
-          Pip uses sentence rules and keyword vectors. No AI calls. Memoraft
-          links and ranks your memories in a temporary SQLite database on this
-          server.
-        </p>
-        <Workspace key={scope} scope={scope} />
+        {sim ? (
+          <Workspace key={demo} scope={demo} />
+        ) : (
+          <Live key={scope} scope={scope} />
+        )}
       </div>
     </main>
   );
@@ -136,7 +162,7 @@ function Workspace({ scope }: { scope: string }) {
           Reset examples
         </Button>
       </div>
-      <div className="grid md:grid-cols-2 gap-5 items-start mt-5">
+      <div className="simulation">
         <Editor
           key={reset}
           items={items}
