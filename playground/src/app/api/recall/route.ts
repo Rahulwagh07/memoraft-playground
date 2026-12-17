@@ -1,9 +1,16 @@
 import { validMemory } from "@/lib/memory";
 import { recall } from "@/lib/recall";
+
 export async function POST(req: Request) {
   const invalid = () => new Response("Invalid memory search", { status: 400 });
-  if (Number(req.headers.get("content-length") ?? Infinity) > 64000)
+  const contentLength = Number(req.headers.get("content-length"));
+  if (
+    req.headers.has("content-length") &&
+    (!Number.isFinite(contentLength) || contentLength > 64000)
+  ) {
     return invalid();
+  }
+
   const data = await req.json().catch(() => null);
   if (!data) return invalid();
   const { items, query, days, limit, links } = data;

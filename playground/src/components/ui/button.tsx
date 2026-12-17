@@ -2,6 +2,7 @@ import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import type { ComponentProps } from "react";
+
 const buttonVariants = cva(
   "inline-flex shrink-0 items-center justify-center gap-2 rounded-lg font-normal text-sm transition-all duration-snap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-action disabled:cursor-default disabled:opacity-50",
   {
@@ -20,6 +21,7 @@ const buttonVariants = cva(
     defaultVariants: { variant: "default", size: "default" },
   },
 );
+
 export function Button({
   asChild,
   variant,

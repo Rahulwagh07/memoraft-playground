@@ -1,6 +1,7 @@
 import "./globals.css";
+import { ThemeScript } from "@/components/theme-script";
 export const metadata = {
-  title: "Memoraft Playground — Memory for AI agents",
+  title: "memoraft",
   description:
     "Explore semantic and episodic memory, connect events to facts, and see what your agent recalls.",
 };
@@ -8,12 +9,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              'try{document.documentElement.classList.toggle("dark",localStorage.getItem("raft-theme")==="dark")}catch{}',
-          }}
-        />
+        <ThemeScript />
       </head>
       <body>{children}</body>
     </html>

@@ -1,5 +1,6 @@
 import { test, expect } from "bun:test";
 import { POST } from "../src/app/api/live/route";
+
 function request(data: unknown, origin = "http://localhost:3011") {
   const body = JSON.stringify(data);
   return POST(

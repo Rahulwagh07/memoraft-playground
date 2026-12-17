@@ -55,6 +55,7 @@ const scenes = [
     fact: "Listens to instrumental jazz while coding",
   },
 ];
+
 export function MemoryDemo() {
   const [index, setIndex] = useState(4);
   const [enabled, setEnabled] = useState(true);
@@ -199,10 +200,7 @@ export function MemoryDemo() {
         </p>
         <p className="mb-4.5 max-w-none">
           These examples are scripted.{" "}
-          <Link
-            className="text-link underline underline-offset-4"
-            href="/playground"
-          >
+          <Link className="text-link" href="/playground">
             Try a live conversation
           </Link>{" "}
           to see what the model extracts from your own words.

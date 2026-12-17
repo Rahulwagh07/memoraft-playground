@@ -83,6 +83,7 @@
 @layer base {
   html {
     @apply scroll-smooth;
+    scrollbar-gutter: stable;
   }
 
   body {
@@ -124,6 +125,12 @@
 
   :focus-visible {
     @apply outline-2 outline-offset-4 outline-action;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    @apply outline-none;
   }
 }
 

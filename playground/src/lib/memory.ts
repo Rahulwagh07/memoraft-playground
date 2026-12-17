@@ -1,4 +1,7 @@
 export type Memory = { text: string; event: boolean; importance: number };
+export function memoryKind(event: boolean | number) {
+  return event ? "Episodic" : "Semantic";
+}
 export const starter: Memory[] = [
   { text: "I like iced coffee.", event: false, importance: 0.5 },
   { text: "Iced coffee on Friday.", event: true, importance: 0.9 },
@@ -20,8 +23,10 @@ export function validMemory(m: Memory) {
     m.importance <= 1
   );
 }
+// Time-bound markers only: relative days, weekdays (\w+day), and scheduling words.
+// Bare numbers, "on", "last", "next" and "met" are too common to signal an event.
 export function classify(text: string) {
-  return /\b(today|yesterday|tomorrow|last|next|on|meeting|scheduled|launched|met|deadline|\w+day|\d{1,4})\b/i.test(
+  return /\b(today|yesterday|tomorrow|tonight|deadline|scheduled?|meeting|launch(?:ed)?|vet visit|\w+day)\b/i.test(
     text,
   );
 }

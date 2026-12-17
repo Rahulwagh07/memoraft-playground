@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import type { Scope, LiveResult, RequestData } from "@/lib/live";
+import { memoryKind } from "@/lib/memory";
 import { ArrowUp, Search } from "lucide-react";
 
 async function request(
@@ -26,6 +27,7 @@ export function Live({ scope }: { scope: Scope }) {
   const [searched, setSearched] = useState("");
   const [retry, setRetry] = useState(0);
   const transcript = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     const controller = new AbortController();
     request({ action: "load", scope, text: "" }, controller.signal)
@@ -38,10 +40,12 @@ export function Live({ scope }: { scope: Scope }) {
       });
     return () => controller.abort();
   }, [scope, retry]);
+
   useEffect(() => {
     const log = transcript.current;
     if (log) log.scrollTop = log.scrollHeight;
   }, [data, pending]);
+
   async function submit(action: "chat" | "search") {
     const text = (action === "chat" ? message : query).trim();
     if (!text || pending) return;
@@ -80,11 +84,9 @@ export function Live({ scope }: { scope: Scope }) {
       </p>
     );
   const disabled = !!pending || !data.configured;
+
   return (
     <>
-      <p className="mb-4 font-mono text-meta leading-meta text-quiet">
-        {data.model} · SQLite · OpenRouter usage may incur costs
-      </p>
       {!data.configured && (
         <p className="my-3 text-alert" role="alert">
           Set OPENROUTER_API_KEY in .env and restart the server, or use
@@ -249,7 +251,7 @@ export function Live({ scope }: { scope: Scope }) {
           {data.memories.map((m) => (
             <div className="py-2.5" key={m.id}>
               <small className="mb-1 block font-mono text-meta leading-meta text-quiet">
-                {m.event ? "Episodic" : "Semantic"} · importance {m.importance}
+                {memoryKind(m.event)} · importance {m.importance}
               </small>
               {m.memory}
             </div>

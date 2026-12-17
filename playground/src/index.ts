@@ -3,6 +3,7 @@ import OpenAI from "openai";
 import { createInterface } from "node:readline/promises";
 import { stdin, stdout } from "node:process";
 import { Memoraft } from "../../src/index.js";
+import { DEFAULT_MODELS, OPENROUTER_BASE_URL } from "../../src/llm.js";
 
 const provider =
   process.env.LLM_PROVIDER === "openrouter" ||
@@ -21,9 +22,7 @@ if (!apiKey) {
 
 const openai = new OpenAI({
   apiKey,
-  ...(provider === "openrouter"
-    ? { baseURL: "https://openrouter.ai/api/v1" }
-    : {}),
+  ...(provider === "openrouter" ? { baseURL: OPENROUTER_BASE_URL } : {}),
 });
 const memoraft = new Memoraft({
   databasePath: process.env.DATABASE_PATH,
@@ -33,9 +32,7 @@ const conversationId = memoraft.createConversation(
   process.env.MEMORAFT_CONVERSATION_ID ?? "project:memoraft-playground",
 );
 const model =
-  process.env.CHAT_MODEL ??
-  process.env.LLM_MODEL ??
-  (provider === "openrouter" ? "openai/gpt-4o-mini" : "gpt-4o-mini");
+  process.env.CHAT_MODEL ?? process.env.LLM_MODEL ?? DEFAULT_MODELS[provider];
 const maxCompletionTokens = Number(process.env.MAX_COMPLETION_TOKENS ?? 4096);
 if (!Number.isSafeInteger(maxCompletionTokens) || maxCompletionTokens < 1) {
   throw new Error("MAX_COMPLETION_TOKENS must be a positive integer");

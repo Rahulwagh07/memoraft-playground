@@ -7,6 +7,22 @@ import { searchMemories } from "../../../src/memory/search";
 import type { SqliteDatabase } from "../../../src/storage/sqlite";
 import type { Memory } from "./memory";
 
+const MS_PER_DAY = 86_400_000;
+
+function connectionScores(metadata: unknown): Record<string, number> {
+  if (metadata == null) return {};
+  try {
+    const scores = (
+      JSON.parse(String(metadata)) as { connections?: { scores?: unknown } }
+    ).connections?.scores;
+    return scores && typeof scores === "object"
+      ? (scores as Record<string, number>)
+      : {};
+  } catch {
+    return {};
+  }
+}
+
 // Each distinct term gets its own vector dimension for this request.
 class LocalTerms extends LlmClient {
   private vocabulary = new Map<string, number>();
@@ -61,7 +77,7 @@ export async function recall(
         );
     }
     db.prepare("UPDATE memories SET occurred_at=? WHERE is_episodic=1").run(
-      new Date(Date.now() - days * 86400000).toISOString(),
+      new Date(Date.now() - days * MS_PER_DAY).toISOString(),
     );
     const response = await searchMemories(
       db,
@@ -82,9 +98,7 @@ export async function recall(
         vector,
         parseEmbedding(String(row.embedding)),
       ),
-      connections: row.memory_metadata
-        ? JSON.parse(String(row.memory_metadata)).connections.scores
-        : {},
+      connections: connectionScores(row.memory_metadata),
     }));
     return { ...response, inspection };
   } finally {

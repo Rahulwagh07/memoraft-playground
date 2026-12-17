@@ -45,6 +45,7 @@ const paths = Object.entries(palette).map(([key, name]) => ({
     )
     .join(""),
 }));
+
 export function Pip({ className = "" }: { className?: string }) {
   return (
     <svg

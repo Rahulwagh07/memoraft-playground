@@ -1,8 +1,14 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Pencil, Trash2, Send, Link2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Select } from "@/components/ui/select";
 import { Pip } from "@/components/pip";
-import { preview, type Memory, type Inspection } from "@/lib/memory";
+import {
+  memoryKind,
+  preview,
+  type Memory,
+  type Inspection,
+} from "@/lib/memory";
 
 type Props = {
   items: Memory[];
@@ -11,23 +17,29 @@ type Props = {
   inspection: Inspection[];
   answer: string;
 };
+
+const SUGGESTIONS = ["I like matcha. Matcha on Tuesday.", "Coffee on Friday?"];
+
 export function Editor({ items, save, ask, inspection, answer }: Props) {
   const [draft, setDraft] = useState("");
   const [kind, setKind] = useState("Auto");
   const [importance, setImportance] = useState(0.5);
   const [editing, setEditing] = useState<number | null>(null);
   const [receipt, setReceipt] = useState("");
+  const draftRef = useRef<HTMLTextAreaElement>(null);
   const question =
     editing === null && kind === "Auto" && draft.trim().endsWith("?");
   const pending = preview(draft, kind, importance);
   const overflow =
     editing === null && !question && items.length + pending.length > 25;
+
   function clear() {
     setDraft("");
     setEditing(null);
     setImportance(0.5);
     setKind("Auto");
   }
+
   function submit() {
     if (question) {
       ask(draft.trim());
@@ -45,6 +57,7 @@ export function Editor({ items, save, ask, inspection, answer }: Props) {
     }
     clear();
   }
+
   return (
     <section>
       <h2 className="flex items-center justify-between">
@@ -69,6 +82,7 @@ export function Editor({ items, save, ask, inspection, answer }: Props) {
         }}
       >
         <textarea
+          ref={draftRef}
           className="block w-full resize-y rounded-lg bg-field p-3.5 placeholder:text-quiet"
           aria-label="Memory text"
           rows={2}
@@ -79,18 +93,16 @@ export function Editor({ items, save, ask, inspection, answer }: Props) {
         />
         {!draft && editing === null && (
           <div className="my-3 flex flex-wrap items-center gap-3.5 text-sm text-quiet">
-            {["I like matcha. Matcha on Tuesday.", "Coffee on Friday?"].map(
-              (s) => (
-                <button
-                  className="text-left italic text-link"
-                  key={s}
-                  type="button"
-                  onClick={() => setDraft(s)}
-                >
-                  {s}
-                </button>
-              ),
-            )}
+            {SUGGESTIONS.map((s) => (
+              <button
+                className="text-left italic text-link"
+                key={s}
+                type="button"
+                onClick={() => setDraft(s)}
+              >
+                {s}
+              </button>
+            ))}
           </div>
         )}
         {draft.trim() && !question && (
@@ -100,7 +112,7 @@ export function Editor({ items, save, ask, inspection, answer }: Props) {
                 <small
                   className={`font-mono text-meta leading-meta ${m.event ? "text-link" : "text-quiet"}`}
                 >
-                  {m.event ? "Episodic" : "Semantic"}
+                  {memoryKind(m.event)}
                 </small>
                 {m.text}
               </div>
@@ -130,16 +142,16 @@ export function Editor({ items, save, ask, inspection, answer }: Props) {
           </p>
         )}
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <select
-            className="rounded-md bg-paper px-2 py-1.5 text-sm"
+          <Select
             aria-label="Memory type"
             value={kind}
-            onChange={(e) => setKind(e.target.value)}
-          >
-            {editing === null && <option>Auto</option>}
-            <option>Semantic</option>
-            <option>Episodic</option>
-          </select>
+            onChange={setKind}
+            options={[
+              ...(editing === null ? [{ value: "Auto", label: "Auto" }] : []),
+              { value: "Semantic", label: "Semantic" },
+              { value: "Episodic", label: "Episodic" },
+            ]}
+          />
           {editing !== null && (
             <Button size="sm" variant="ghost" type="button" onClick={clear}>
               Cancel
@@ -179,7 +191,7 @@ export function Editor({ items, save, ask, inspection, answer }: Props) {
             <small
               className={`block font-mono text-meta leading-meta ${m.event ? "text-link" : "text-quiet"}`}
             >
-              #{i + 1} · {m.event ? "Episodic" : "Semantic"} · {m.importance}
+              #{i + 1} · {memoryKind(m.event)} · {m.importance}
             </small>
             {m.text}
             {Object.entries(inspection[i]?.connections ?? {}).map(
@@ -197,20 +209,22 @@ export function Editor({ items, save, ask, inspection, answer }: Props) {
           <Button
             size="icon"
             variant="ghost"
+            className="size-8 p-1.5"
             aria-label={"Edit memory " + (i + 1)}
             onClick={() => {
               setDraft(m.text);
               setEditing(i);
-              setKind(m.event ? "Episodic" : "Semantic");
+              setKind(memoryKind(m.event));
               setImportance(m.importance);
-              document.querySelector("textarea")?.focus();
+              draftRef.current?.focus();
             }}
           >
-            <Pencil />
+            <Pencil size={16} />
           </Button>
           <Button
             size="icon"
             variant="ghost"
+            className="size-8 p-1.5"
             aria-label={"Remove memory " + (i + 1)}
             onClick={() => {
               save(items.filter((_, j) => i !== j));
@@ -219,7 +233,7 @@ export function Editor({ items, save, ask, inspection, answer }: Props) {
               else if (editing !== null && editing > i) setEditing(editing - 1);
             }}
           >
-            <Trash2 />
+            <Trash2 size={16} />
           </Button>
         </div>
       ))}

@@ -1,11 +1,15 @@
+import { OPENROUTER_BASE_URL } from "../../../src/llm";
+
+const CHAT_COMPLETIONS_URL = OPENROUTER_BASE_URL + "/chat/completions";
+
 // Memoraft currently omits the output limit on extraction, classification
-// and summaries. OpenRouter reserves the model maximum when it is absent.
+// and summaries.
 export function limitCompletions(transport: typeof fetch, limit: number) {
   return new Proxy(transport, {
     apply(target, receiver, args: Parameters<typeof fetch>) {
       const [url, init] = args;
       if (
-        String(url) === "https://openrouter.ai/api/v1/chat/completions" &&
+        String(url) === CHAT_COMPLETIONS_URL &&
         typeof init?.body === "string"
       ) {
         const body = JSON.parse(init.body);

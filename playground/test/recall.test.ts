@@ -5,6 +5,7 @@ const url = new URL(
   "/api/recall",
   process.env.TEST_ORIGIN ?? "http://127.0.0.1:3000",
 );
+
 function search(overrides: Record<string, unknown> = {}) {
   return fetch(url, {
     method: "POST",
@@ -40,6 +41,7 @@ test("requests are isolated and reject invalid controls", async () => {
   expect((await search({ days: -1 })).status).toBe(400);
   expect((await search({ items: [{ text: 42 }] })).status).toBe(400);
 });
+
 test("inspector reports bidirectional links and unweighted similarity", async () => {
   const { inspection, results } = await (
     await search({ links: false, days: 30 })
@@ -50,6 +52,7 @@ test("inspector reports bidirectional links and unweighted similarity", async ()
   expect(inspection[0].similarity).toBeCloseTo(Math.SQRT1_2, 5);
   expect(results[0].score).toBeCloseTo(inspection[0].similarity * 0.5, 3);
 });
+
 test("editing the preference rebuilds event links", async () => {
   const items = [{ ...starter[0], text: "I like matcha." }, starter[1]];
   const { inspection, total } = await (await search({ items })).json();
