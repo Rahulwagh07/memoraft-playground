@@ -38,14 +38,14 @@ OPENROUTER_API_KEY=your-openrouter-api-key
 
 Configuration options:
 
-| Option | Default | Description |
-| --- | --- | --- |
-| `provider` / `LLM_PROVIDER` | `openai` (or `openrouter` when only `OPENROUTER_API_KEY` is set) | `openai` or `openrouter` |
-| `apiKey`, `openaiApiKey`, `openrouterApiKey` | Provider environment variable | API key; environment variables are `OPENAI_API_KEY` and `OPENROUTER_API_KEY` |
-| `model` / `LLM_MODEL` | `gpt-4o-mini` (OpenAI) or `openai/gpt-4o-mini` (OpenRouter) | Chat model used for extraction and summaries |
-| `embeddingModel` / `EMBEDDING_MODEL` | `text-embedding-3-small` | Embedding model |
-| `databasePath` / `DATABASE_PATH` | `~/.memoraft/memory.db` | SQLite database file |
-| `debug` / `DEBUG` | `false` | Enable extraction and classification logs (`true`, `1`, or `yes`) |
+| Option                                       | Default                                                          | Description                                                                  |
+| -------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `provider` / `LLM_PROVIDER`                  | `openai` (or `openrouter` when only `OPENROUTER_API_KEY` is set) | `openai` or `openrouter`                                                     |
+| `apiKey`, `openaiApiKey`, `openrouterApiKey` | Provider environment variable                                    | API key; environment variables are `OPENAI_API_KEY` and `OPENROUTER_API_KEY` |
+| `model` / `LLM_MODEL`                        | `gpt-4o-mini` (OpenAI) or `openai/gpt-4o-mini` (OpenRouter)      | Chat model used for extraction and summaries                                 |
+| `embeddingModel` / `EMBEDDING_MODEL`         | `text-embedding-3-small`                                         | Embedding model                                                              |
+| `databasePath` / `DATABASE_PATH`             | `~/.memoraft/memory.db`                                          | SQLite database file                                                         |
+| `debug` / `DEBUG`                            | `false`                                                          | Enable extraction and classification logs (`true`, `1`, or `yes`)            |
 
 Options passed to `new Memoraft()` take precedence over environment variables.
 

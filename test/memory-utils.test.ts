@@ -1,5 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { cosineSimilarity, parseDecision, parseEmbedding } from "../src/memory/utils.js";
+import {
+  cosineSimilarity,
+  parseDecision,
+  parseEmbedding,
+} from "../src/memory/utils.js";
 
 describe("memory utilities", () => {
   test("scores cosine similarity and handles empty vectors", () => {

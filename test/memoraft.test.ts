@@ -18,8 +18,9 @@ describe("Memoraft", () => {
   test("returns an empty result without calling an LLM for incomplete pairs", async () => {
     const memory = new Memoraft({ databasePath: ":memory:" });
     try {
-      await expect(memory.add([{ role: "user", content: "Hello" }], "conversation"))
-        .resolves.toEqual({ semantic: [], bubbles: [] });
+      await expect(
+        memory.add([{ role: "user", content: "Hello" }], "conversation"),
+      ).resolves.toEqual({ semantic: [], bubbles: [] });
     } finally {
       memory.close();
     }

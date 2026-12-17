@@ -4,7 +4,10 @@ import os from "node:os";
 import path from "node:path";
 
 interface SqliteStatement {
-  run(...parameters: unknown[]): { changes: number; lastInsertRowid: number | bigint };
+  run(...parameters: unknown[]): {
+    changes: number;
+    lastInsertRowid: number | bigint;
+  };
   get(...parameters: unknown[]): unknown;
   all(...parameters: unknown[]): unknown[];
 }
@@ -22,11 +25,12 @@ interface DatabaseConstructor {
 
 const require = createRequire(import.meta.url);
 const Database: DatabaseConstructor = process.versions.bun
-  ? require("bun:sqlite").Database as DatabaseConstructor
-  : require("better-sqlite3") as DatabaseConstructor;
+  ? (require("bun:sqlite").Database as DatabaseConstructor)
+  : (require("better-sqlite3") as DatabaseConstructor);
 
 export function openDatabase(databasePath?: string): SqliteDatabase {
-  const filename = databasePath ?? path.join(os.homedir(), ".memoraft", "memory.db");
+  const filename =
+    databasePath ?? path.join(os.homedir(), ".memoraft", "memory.db");
   if (filename !== ":memory:") {
     fs.mkdirSync(path.dirname(path.resolve(filename)), { recursive: true });
   }

@@ -1,3 +1,5 @@
+import type { SqliteDatabase } from "./storage/sqlite.js";
+
 export type LlmProvider = "openai" | "openrouter";
 export type MessageRole = "user" | "assistant";
 
@@ -14,6 +16,7 @@ export interface MemoraftOptions {
   model?: string;
   embeddingModel?: string;
   databasePath?: string;
+  database?: SqliteDatabase;
   debug?: boolean;
 }
 
