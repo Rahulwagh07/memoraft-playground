@@ -15,7 +15,7 @@ Run `bun run lint` and `bun run typecheck` for static checks. With the web serve
 
 Open /playground and choose Live. Run the server from this checkout with Bun on PATH. The local server starts a Bun worker for each request so Memoraft uses its built-in Bun SQLite driver. Keep the server on loopback. This is a single-user tool. Anyone with access to this local server can use the same conversations and API credits.
 
-Set OPENROUTER_API_KEY in .env and restart Next after changing it. CHAT_MODEL selects the chat model, LLM_MODEL selects the SDK extraction model and serves as the chat fallback. Both default to openai/gpt-4o-mini. MAX_COMPLETION_TOKENS limits the chat reply. The SDK handles its own extraction and embedding requests using EMBEDDING_MODEL (default openai/text-embedding-3-small).
+Set OPENROUTER_API_KEY in .env and restart Next after changing it. CHAT_MODEL selects the chat model, LLM_MODEL selects the SDK extraction model and serves as the chat fallback. Both default to openai/gpt-4o-mini. MAX_COMPLETION_TOKENS limits chat and memory completions. When unset, chat allows 4096 tokens and the Bun worker supplies 1024 for SDK calls that omit a limit. The SDK handles its own extraction and embedding requests using EMBEDDING_MODEL (default openai/text-embedding-3-small).
 
 Sending a message uses Memoraft search when memories exist. OpenRouter receives the message, recent history and recalled context. Memoraft then processes the exchange with add. Extraction candidates can be merged, replaced or skipped. The saved list shows active records. Search by meaning runs on submit and does not add a turn. Provider requests may incur charges.
 
