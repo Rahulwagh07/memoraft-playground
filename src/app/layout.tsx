@@ -1,4 +1,3 @@
-import "@fontsource-variable/dm-sans/wght.css";
 import "./globals.css";
 export const metadata = {
   title: "Memoraft Playground — Memory for AI agents",

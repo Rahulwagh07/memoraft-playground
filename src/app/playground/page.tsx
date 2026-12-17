@@ -15,7 +15,7 @@ export default function Lab() {
   const [scope, setScope] = useState<Scope>("personal");
   const [demo, setDemo] = useState("raft-v1");
   return (
-    <main className="lab">
+    <main className="site lab">
       <Header />
       <div className="wrap">
         <h1>Memory playground</h1>
